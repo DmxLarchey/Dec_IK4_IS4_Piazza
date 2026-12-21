@@ -12,7 +12,9 @@ Section EncodingBridge.
 
   (** This is the only property of finite-set normalization used by the
       geometric bridge. In particular, the library's equality of labels
-      implies the input inclusion required by Piazza's embedding. *)
+      implies the input inclusion required by Piazza's embedding. 
+
+      DLW: See normalize_inputs_sound in FiniteKruskalLabels *)
   Hypothesis normalize_sound : forall Gamma Delta,
     Forall (fun A => In A Phi) Gamma ->
     normalize Gamma = normalize Delta -> incl Gamma Delta.

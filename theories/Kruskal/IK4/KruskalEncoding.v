@@ -11,6 +11,16 @@ Import ListNotations.
 Definition kruskal_label : Type :=
   (bool * (list formula * option formula))%type.
 
+(** DLW: in Nested.NestedSequents
+         tree is the same as ltree (list formula * option formula) 
+         ie a tree of sequents.
+         So the encoding consists in adding an extra boolean to
+         the nodes, with the root as "marked" (possibly true) and
+         all other nodes as false
+         Also a normalization step is applied to hypotheses at each
+         node, consisting (apparently) of filtering out the formulas
+         outside of a given (finite) list. 
+         (see normalize_inputs in FiniteKruskalLabels) *)
 Fixpoint kruskal_encode (normalize : list formula -> list formula)
     (marked : bool) (t : tree) : ltree kruskal_label :=
   match t with
